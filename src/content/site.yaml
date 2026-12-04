@@ -1,34 +1,4 @@
-# Lab-wide settings and every piece of interface text on the site.
 placeholder: true
-labName: Koplev Lab
-tagline: We develop computational and statistical methods to map how cells are arranged in human tissues, and how that arrangement changes in inflammation, cancer and cardiovascular disease.
-piName: Simon Koplev
-description: Computational biology group in the Department of Gene Technology at KTH and at SciLifeLab in Stockholm. We develop machine learning and statistical methods for single-cell and spatial omics to study tissue architecture in health and disease.
-affiliations:
-  - name: KTH Royal Institute of Technology
-    url: https://www.kth.se
-  - name: Department of Gene Technology
-    url: https://www.kth.se/gte
-  - name: SciLifeLab
-    url: https://www.scilifelab.se
-fundersNote: We are grateful to the foundations and infrastructure that fund and support our research.
-# Logos are the funders' own single-colour logos, printed in the overprint ink (#002284).
-funders:
-  - name: Knut and Alice Wallenberg Foundation
-    url: https://kaw.wallenberg.org/en
-    logo: ../assets/funders/kaw.svg
-    logoAlt: Knut and Alice Wallenberg Foundation
-  - name: Digital Futures
-    url: https://www.digitalfutures.kth.se
-    logo: ../assets/funders/digital-futures.png
-    logoAlt: Digital Futures
-  - name: Dr Margaretha Nilssons Stiftelse för medicinsk forskning
-  - name: National Academic Infrastructure for Supercomputing in Sweden (NAISS)
-    url: https://www.naiss.se
-    logo: ../assets/funders/naiss.png
-    logoAlt: NAISS
-contact:
-  email: simon.koplev@scilifelab.se
 nav:
   home: Home
   research: Research
@@ -37,12 +7,6 @@ nav:
   news: News
   about: About
   join: Join us
-# Lab profiles, shown in the footer in this order. Scholar, LinkedIn and X are Simon's.
-social:
-  github: https://github.com/koplev-lab
-  scholar: https://scholar.google.com/citations?user=Gw09nY4AAAAJ&hl=en
-  linkedin: https://www.linkedin.com/in/simon-koplev-46b847a7
-  x: https://x.com/KoplevS
 sectionTitles:
   projects: Research projects
   highlights: Selected publications
@@ -76,7 +40,9 @@ labels:
     name: Name
     role: In the lab
     next: Next position
-  noPositions: No positions are advertised at the moment, but we are always glad to hear from people who would like to work with us.
+  noPositions: >-
+    No positions are advertised at the moment, but we are always glad to hear
+    from people who would like to work with us.
   noNews: No news yet.
   allNews: All news
   carousel:
@@ -99,4 +65,53 @@ labels:
     mastodon: Mastodon
   notFound:
     title: Page not found
-    body: There is no page at this address. It may have moved, or the link may be wrong.
+    body: >-
+      There is no page at this address. It may have moved, or the link may be
+      wrong.
+labName: Koplev Lab
+tagline: >-
+  We develop computational and statistical methods to map how cells are arranged
+  in human tissues, and how that arrangement changes in inflammation, cancer and
+  cardiovascular disease.
+piName: Simon Koplev
+description: >-
+  Computational biology group in the Department of Gene Technology at KTH and at
+  SciLifeLab in Stockholm. We develop machine learning and statistical methods
+  for single-cell and spatial omics to study tissue architecture in health and
+  disease.
+affiliations:
+  - name: KTH Royal Institute of Technology
+    url: https://www.kth.se
+  - name: Department of Gene Technology
+    url: https://www.kth.se/gte
+  - name: SciLifeLab
+    url: https://www.scilifelab.se
+fundersNote: >-
+  We are grateful to the foundations and infrastructure that fund and support
+  our research.
+funders:
+  - name: Knut and Alice Wallenberg Foundation
+    url: https://kaw.wallenberg.org/en
+    logo: ../assets/funders/kaw.svg
+    logoAlt: Knut and Alice Wallenberg Foundation
+  - name: Digital Futures
+    url: https://www.digitalfutures.kth.se
+    logo: ../assets/funders/digital-futures.png
+    logoAlt: Digital Futures
+  - name: Dr Margaretha Nilssons Stiftelse för medicinsk forskning
+  - name: National Academic Infrastructure for Supercomputing in Sweden (NAISS)
+    url: https://www.naiss.se
+    logo: ../assets/funders/naiss.png
+    logoAlt: NAISS
+  - name: Swedish Research Council (VR)
+    url: https://www.vr.se/
+    logo: ../assets/funders/logotype-vetenskapsradet-landscape-eng-rgb-1000px.png
+  - name: Program for Academic Leaders in Life Science (PALS)
+    url: https://www.palsnetwork.se
+contact:
+  email: simon.koplev@scilifelab.se
+social:
+  github: https://github.com/koplev-lab
+  scholar: https://scholar.google.com/citations?user=Gw09nY4AAAAJ&hl=en
+  linkedin: https://www.linkedin.com/in/simon-koplev-46b847a7
+  x: https://x.com/KoplevS
