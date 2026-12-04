@@ -15,13 +15,31 @@ const unquote = (v: string) => {
   return t;
 };
 
+/**
+ * A scalar value that starts on `lines[i]` and may continue on the following
+ * lines indented deeper than `indent`: block scalars (`>-`, `|`, as Pages CMS
+ * writes long text) and multi-line plain or quoted scalars. Line breaks become
+ * spaces (the tests compare whitespace-normalised text).
+ */
+function scalar(first: string, lines: string[], i: number, indent: number): string {
+  const rest: string[] = [];
+  for (const line of lines.slice(i + 1)) {
+    if (line.trim() !== '' && line.search(/\S/) <= indent) break;
+    rest.push(line.trim());
+  }
+  const body = rest.join(' ').trim();
+  if (/^[>|][+-]?\d*$/.test(first.trim())) return body;
+  return unquote([first, body].join(' ').trim());
+}
+
 /** Top-level scalar keys of a YAML document (enough for the fields tests need). */
 function topLevel(yaml: string): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const line of yaml.split('\n')) {
+  const lines = yaml.split('\n');
+  lines.forEach((line, i) => {
     const m = line.match(/^([A-Za-z][\w-]*):\s*(.*)$/);
-    if (m && m[2] !== '') out[m[1]!] = unquote(m[2]!);
-  }
+    if (m && m[2] !== '') out[m[1]!] = scalar(m[2]!, lines, i, 0);
+  });
   return out;
 }
 
@@ -30,10 +48,11 @@ function block(yaml: string, key: string): Record<string, string> {
   const lines = yaml.split('\n');
   const start = lines.findIndex((l) => l.startsWith(`${key}:`));
   const out: Record<string, string> = {};
-  for (const line of lines.slice(start + 1)) {
+  for (let i = start + 1; i < lines.length; i++) {
+    const line = lines[i]!;
     if (!/^\s/.test(line) && line.trim() !== '') break;
     const m = line.match(/^ {2}([A-Za-z][\w -]*):\s*(.+)$/);
-    if (m) out[m[1]!] = unquote(m[2]!);
+    if (m) out[m[1]!] = scalar(m[2]!, lines, i, 2);
   }
   return out;
 }

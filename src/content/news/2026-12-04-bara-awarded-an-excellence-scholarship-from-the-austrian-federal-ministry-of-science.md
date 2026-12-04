@@ -1,6 +1,5 @@
 ---
-title: >-
-  Bara awarded an excellence scholarship from the Austrian Federal Ministry of
+title: Bara awarded an excellence scholarship from the Austrian Federal Ministry of
   Science
 date: 2026-11-26
 image: ../../assets/images/news/lab-photo-1.jpeg
