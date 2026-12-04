@@ -1,4 +1,5 @@
 ---
+title: "Dynamic Rearrangement of Cell States Detected by Systematic Screening of Sequential Anticancer Treatments"
 doi: 10.1016/j.celrep.2017.08.095
 image: ../../assets/images/publications/koplev-2017-sequential-drugs-graphical-abstract.jpg
 imageAlt: Graphical abstract. Pairs of cancer drugs are varied by concentration, timing and cell type and given 24 hours apart on screening plates; a Bayesian dose-response model fits a response surface, from which the effect of giving drugs in sequence is predicted.

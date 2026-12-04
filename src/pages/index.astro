@@ -79,9 +79,15 @@ const more = data.highlights;
       <ul class="highlights">
         {more.map((h) => (
           <li>
-            <Print figure={h.figure} details={false} sizes="(min-width: 1024px) 24rem, 100vw" />
-            <p class="finding">{h.blurb}</p>
-            <PublicationEntry pub={h.publication} />
+            <Print
+              figure={h.figure}
+              details={false}
+              sizes="(min-width: 1024px) 26rem, (min-width: 720px) 50vw, 100vw"
+            />
+            <div>
+              <p class="finding">{h.blurb}</p>
+              <PublicationEntry pub={h.publication} />
+            </div>
           </li>
         ))}
       </ul>
@@ -209,19 +215,25 @@ const more = data.highlights;
     padding: 0;
     list-style: none;
   }
-  /* Figures share one modest height so the row stays even; never cropped. */
-  .highlights :global(.plate) {
-    display: flex;
-    align-items: flex-end;
-    height: 14rem;
+  /* Each item spans two rows of the list (figure, text), so the figures of one row share a
+     baseline and the findings start level. */
+  .highlights li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
   }
-  .highlights :global(.plate picture) {
-    display: contents;
+  /* The figure, not the li, is the size container: containment on the li would turn off
+     its subgrid. */
+  .highlights :global(.print) {
+    align-self: end;
+    container-type: inline-size;
   }
+  /* Figures take the column's width, never taller than they are wide; never cropped. */
   .highlights :global(.plate img) {
-    width: auto;
-    max-width: 100%;
-    max-height: 100%;
+    max-height: 100cqi;
+    object-fit: contain;
+    object-position: left bottom;
   }
   @media (max-width: 1023px) {
     .highlights {
@@ -280,12 +292,6 @@ const more = data.highlights;
     .project-body,
     .highlights {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .highlights :global(.plate) {
-      height: auto;
-    }
-    .highlights :global(.plate img) {
-      max-height: 18rem;
     }
     .intro {
       font-size: var(--s0);

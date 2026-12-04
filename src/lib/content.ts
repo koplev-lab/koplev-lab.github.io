@@ -351,11 +351,13 @@ export const getFigureCredits = memo(async (): Promise<FigureCredit[]> => {
         credit: p.data.imageCredit!,
         ...license(p.data.imageLicense),
       })),
-    ...highlights.map((h) => ({
-      usedOn: { title: byDoi.get(h.data.doi)?.title ?? h.data.doi, path: publicationsPath },
-      credit: h.data.imageCredit,
-      ...license(h.data.imageLicense),
-    })),
+    ...highlights
+      .filter((h) => h.data.imageCredit)
+      .map((h) => ({
+        usedOn: { title: byDoi.get(h.data.doi)?.title ?? h.data.doi, path: publicationsPath },
+        credit: h.data.imageCredit!,
+        ...license(h.data.imageLicense),
+      })),
     ...(await getCoverEntries()).slice(0, COVERS_SHOWN).map((c) => ({
       usedOn: { title: publicationsTitle, path: publicationsPath },
       credit: c.data.imageCredit,

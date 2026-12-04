@@ -92,7 +92,7 @@ export const labelsSchema = z.object({
   /** Link from the home page's news block to the News page. */
   allNews: text(),
   /** Slide numbering of the home page's rotating news block ("1 of 2"), for screen readers. */
-  carousel: z.object({ of: text() }),
+  carousel: z.object({ of: text(), previous: text(), next: text() }),
   /** Label before a position's closing date, e.g. "Apply by". */
   deadline: text(),
   /** Link text to the full advertisement. */
@@ -216,12 +216,14 @@ export const projectSchema = (image: ImageHelper) =>
 
 export const highlightSchema = (image: ImageHelper) =>
   z.object({
+    /** The paper's title. Names the entry in the CMS; the site uses the publications list's. */
+    title: text(),
     doi: doi(),
     image: image(),
     imageAlt: text(),
     imageKind: z.enum(['figure', 'cover']),
-    /** Full source and any changes made, listed under Figure credits on the About page. */
-    imageCredit: text(),
+    /** Optional full source and any changes made, listed under Figure credits on the About page. */
+    imageCredit: optional(z.string().trim().min(1)),
     imageLicense: optional(z.enum(LICENSES)),
     blurb: text(),
     order: z.number().int().default(100),

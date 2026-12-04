@@ -1,4 +1,5 @@
 ---
+title: "A single-cell and spatial genomics atlas of human skin fibroblasts reveals shared disease-related fibroblast subtypes across tissues"
 doi: 10.1038/s41590-025-02267-8
 image: ../../assets/images/publications/steele-2025-skin-fibroblasts-fig2b.png
 imageAlt: Two skin sections imaged at single-cell resolution, with fibroblast subtypes shown as coloured dots around sweat glands, blood vessels and a hair follicle.

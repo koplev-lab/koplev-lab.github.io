@@ -1,4 +1,5 @@
 ---
+title: "Single-cell integration reveals metaplasia in inflammatory gut diseases"
 doi: 10.1038/s41586-024-07571-1
 image: ../../assets/images/publications/oliver-2024-gut-metaplasia-fig3g.png
 imageAlt: Diagram comparing healthy pyloric glands, small intestinal epithelium and metaplastic pyloric glands found in coeliac and inflammatory bowel disease.

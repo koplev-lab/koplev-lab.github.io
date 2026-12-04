@@ -1,9 +1,11 @@
 ---
 /**
  * Featured news on the home page, one item at a time. A pink rule fills while an item is
- * shown; when it is full the next item comes up. Pauses only while keyboard focus is inside it
- * (no pause on hover: a resting cursor, or a tap on a phone, froze it with no visible reason).
- * Without JS, or under prefers-reduced-motion, the items are simply listed.
+ * shown; when it is full the next item comes up. The fill halts while a mouse rests on the block
+ * or keyboard focus is inside it, so the halted rule shows why nothing moves (touch screens
+ * have no hover, so a tap never freezes it). The previous/next buttons step by hand; after
+ * that the block stays where the reader put it. Without JS, or under prefers-reduced-motion,
+ * the items are simply listed.
  */
 import Print from './Print.astro';
 import type { Labels, NewsItemView } from '../lib/types';
@@ -53,9 +55,17 @@ const l = labels.carousel;
     ))}
   </div>
   {items.length > 1 && (
-    <p class="count mono" aria-hidden="true" data-controls hidden>
-      <span data-count>1</span> / {items.length}
-    </p>
+    <div class="controls" data-controls hidden>
+      <button type="button" class="step mono" data-step="-1" aria-label={l.previous}>
+        <span aria-hidden="true">←</span>
+      </button>
+      <p class="count mono" aria-hidden="true">
+        <span data-count>1</span> / {items.length}
+      </p>
+      <button type="button" class="step mono" data-step="1" aria-label={l.next}>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
   )}
 </div>
 
@@ -89,12 +99,22 @@ const l = labels.carousel;
     };
 
     fill.addEventListener('animationend', () => show(current + 1));
+
+    // Stepping by hand stops the rotation: the reader has taken over.
+    for (const button of controls.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      button.addEventListener('click', () => {
+        root.classList.add('is-stopped');
+        // Now that nothing moves by itself, announce the item the reader stepped to.
+        root.querySelector('.slides')?.setAttribute('aria-live', 'polite');
+        show(current + Number(button.dataset.step));
+      });
+    }
   }
 </script>
 
 <style>
   .carousel {
-    --interval: 6s;
+    --interval: 10s;
   }
 
   /* The pink rule that opens every item doubles as the timer. */
@@ -116,9 +136,22 @@ const l = labels.carousel;
     transform-origin: left;
     animation: fill var(--interval) linear forwards;
   }
-  /* Paused while keyboard focus is inside it, so a keyboard user can reach "Read more". */
+  /* Paused while keyboard focus is inside it, so a keyboard user can reach "Read more", and
+     while a mouse rests on it, so a reader is not cut off mid-sentence. */
   .is-enhanced:has(:focus-visible) .fill {
     animation-play-state: paused;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .is-enhanced:hover .fill {
+      animation-play-state: paused;
+    }
+  }
+  /* Stepped by hand: no more rotation, and the rule goes back to a plain solid line. */
+  .is-stopped .rule {
+    background: var(--pink);
+  }
+  .is-stopped .fill {
+    display: none;
   }
   @keyframes fill {
     from {
@@ -190,13 +223,39 @@ const l = labels.carousel;
     white-space: nowrap;
   }
 
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .controls[hidden] {
+    display: none;
+  }
   .count {
-    margin: 1rem 0 0;
+    margin: 0;
+    min-width: 3.5ch;
     color: var(--overprint-soft);
     font-variant-numeric: tabular-nums;
+    text-align: center;
   }
-  .count[hidden] {
-    display: none;
+  /* Small square keys in the ink colour, like the step buttons on an instrument panel. */
+  .step {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1.5px solid var(--overprint);
+    border-radius: 0;
+    background: none;
+    color: var(--overprint);
+    font-size: var(--s0);
+    line-height: 1;
+    cursor: pointer;
+  }
+  .step:hover {
+    background: var(--pink-tint);
   }
 
   @media (max-width: 899px) {

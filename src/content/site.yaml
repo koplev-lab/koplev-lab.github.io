@@ -81,6 +81,8 @@ labels:
   allNews: All news
   carousel:
     of: of
+    previous: Previous news item
+    next: Next news item
   deadline: Apply by
   positionAd: Read the advertisement
   hiring: We are hiring
